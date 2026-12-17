@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.firebase/
+firebase-debug.log
+firestore-debug.log
+test-results/
+playwright-report/
+*-firebase-adminsdk-*.json
+.lane-quota.json

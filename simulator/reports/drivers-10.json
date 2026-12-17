@@ -1,0 +1,1376 @@
+{
+  "config": {
+    "count": 10,
+    "seed": 42,
+    "trials": 5,
+    "external": 0.3,
+    "traffic": 0.45,
+    "staleness": 60,
+    "capacityScale": 1,
+    "departures": 0.2,
+    "stressLimit": 1,
+    "zoneCount": 5
+  },
+  "results": [
+    {
+      "seed": 42,
+      "method": "nearest",
+      "success": 7,
+      "failed": 3,
+      "meanSearch": 6.772242966246057,
+      "medianSearch": 5.008869565955456,
+      "p95Search": 12.907712763876471,
+      "extraDrivingMeters": 152.87453748751432,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5,
+      "predictionMae": null,
+      "latencyMs": 1.1088000000002012,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 42,
+      "method": "fastest",
+      "success": 9,
+      "failed": 1,
+      "meanSearch": 5.141330420599844,
+      "medianSearch": 4.639759781771097,
+      "p95Search": 12.221395314374817,
+      "extraDrivingMeters": 72.28737603873014,
+      "meanWalkingMeters": 301.15183660703383,
+      "utilization": 0.5227272727272727,
+      "predictionMae": null,
+      "latencyMs": 0.31219999999984793,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 8,
+        "s2": 2,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 42,
+      "method": "fcfs",
+      "success": 7,
+      "failed": 3,
+      "meanSearch": 6.772242966246057,
+      "medianSearch": 5.008869565955456,
+      "p95Search": 12.907712763876471,
+      "extraDrivingMeters": 152.87453748751432,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5,
+      "predictionMae": null,
+      "latencyMs": 0.48240000000021155,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 42,
+      "method": "no-balancing",
+      "success": 7,
+      "failed": 3,
+      "meanSearch": 6.772242966246057,
+      "medianSearch": 5.008869565955456,
+      "p95Search": 12.907712763876471,
+      "extraDrivingMeters": 152.87453748751432,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5,
+      "predictionMae": 5.958296572883281,
+      "latencyMs": 4.730400000000145,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 42,
+      "method": "no-prediction",
+      "success": 7,
+      "failed": 3,
+      "meanSearch": 6.772242966246057,
+      "medianSearch": 5.008869565955456,
+      "p95Search": 12.907712763876471,
+      "extraDrivingMeters": 152.87453748751432,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5,
+      "predictionMae": 2.9,
+      "latencyMs": 2.5796000000000276,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 42,
+      "method": "no-confidence",
+      "success": 7,
+      "failed": 3,
+      "meanSearch": 6.772242966246057,
+      "medianSearch": 5.008869565955456,
+      "p95Search": 12.907712763876471,
+      "extraDrivingMeters": 152.87453748751432,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5,
+      "predictionMae": 2.958296572883281,
+      "latencyMs": 1.4528999999999996,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 42,
+      "method": "no-stress",
+      "success": 7,
+      "failed": 3,
+      "meanSearch": 6.772242966246057,
+      "medianSearch": 5.008869565955456,
+      "p95Search": 12.907712763876471,
+      "extraDrivingMeters": 152.87453748751432,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5,
+      "predictionMae": 2.958296572883281,
+      "latencyMs": 1.1751000000001568,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 42,
+      "method": "lane",
+      "success": 7,
+      "failed": 3,
+      "meanSearch": 6.772242966246057,
+      "medianSearch": 5.008869565955456,
+      "p95Search": 12.907712763876471,
+      "extraDrivingMeters": 152.87453748751432,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5,
+      "predictionMae": 2.958296572883281,
+      "latencyMs": 1.3732000000002245,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 43,
+      "method": "nearest",
+      "success": 5,
+      "failed": 5,
+      "meanSearch": 9.104783379062544,
+      "medianSearch": 6.191919146118638,
+      "p95Search": 13.849169837847317,
+      "extraDrivingMeters": 441.7372919851914,
+      "meanWalkingMeters": 217.03713386476957,
+      "utilization": 0.375,
+      "predictionMae": null,
+      "latencyMs": 0.1938999999997577,
+      "overload": 4,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 43,
+      "method": "fastest",
+      "success": 9,
+      "failed": 1,
+      "meanSearch": 5.659718520551689,
+      "medianSearch": 4.892824092098725,
+      "p95Search": 13.154609526638628,
+      "extraDrivingMeters": 98.95338583737612,
+      "meanWalkingMeters": 476.83534907215227,
+      "utilization": 0.42045454545454547,
+      "predictionMae": null,
+      "latencyMs": 0.2150000000003729,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 5,
+        "s2": 3,
+        "s3": 2,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 43,
+      "method": "fcfs",
+      "success": 8,
+      "failed": 2,
+      "meanSearch": 6.982954885229614,
+      "medianSearch": 5.6923869749617575,
+      "p95Search": 13.849169837847317,
+      "extraDrivingMeters": 1363.2685617310926,
+      "meanWalkingMeters": 406.29521503486416,
+      "utilization": 0.3977272727272727,
+      "predictionMae": null,
+      "latencyMs": 0.3261000000002241,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 6,
+        "s2": 4,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 43,
+      "method": "no-balancing",
+      "success": 5,
+      "failed": 5,
+      "meanSearch": 9.104783379062544,
+      "medianSearch": 6.191919146118638,
+      "p95Search": 13.849169837847317,
+      "extraDrivingMeters": 441.7372919851914,
+      "meanWalkingMeters": 217.03713386476957,
+      "utilization": 0.375,
+      "predictionMae": 4.268063778387501,
+      "latencyMs": 2.187299999999823,
+      "overload": 4,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 43,
+      "method": "no-prediction",
+      "success": 8,
+      "failed": 2,
+      "meanSearch": 6.982954885229614,
+      "medianSearch": 5.6923869749617575,
+      "p95Search": 13.849169837847317,
+      "extraDrivingMeters": 1363.2685617310926,
+      "meanWalkingMeters": 406.29521503486416,
+      "utilization": 0.3977272727272727,
+      "predictionMae": 2.1,
+      "latencyMs": 0.8278000000004795,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 6,
+        "s2": 4,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 43,
+      "method": "no-confidence",
+      "success": 8,
+      "failed": 2,
+      "meanSearch": 6.982954885229614,
+      "medianSearch": 5.6923869749617575,
+      "p95Search": 13.849169837847317,
+      "extraDrivingMeters": 1363.2685617310926,
+      "meanWalkingMeters": 406.29521503486416,
+      "utilization": 0.3977272727272727,
+      "predictionMae": 2.0811850515233505,
+      "latencyMs": 0.9581999999998061,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 6,
+        "s2": 4,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 43,
+      "method": "no-stress",
+      "success": 8,
+      "failed": 2,
+      "meanSearch": 6.982954885229614,
+      "medianSearch": 5.6923869749617575,
+      "p95Search": 13.849169837847317,
+      "extraDrivingMeters": 1363.2685617310926,
+      "meanWalkingMeters": 406.29521503486416,
+      "utilization": 0.3977272727272727,
+      "predictionMae": 2.0811850515233505,
+      "latencyMs": 0.8878999999997177,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 6,
+        "s2": 4,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 43,
+      "method": "lane",
+      "success": 8,
+      "failed": 2,
+      "meanSearch": 6.982954885229614,
+      "medianSearch": 5.6923869749617575,
+      "p95Search": 13.849169837847317,
+      "extraDrivingMeters": 1363.2685617310926,
+      "meanWalkingMeters": 406.29521503486416,
+      "utilization": 0.3977272727272727,
+      "predictionMae": 2.0811850515233505,
+      "latencyMs": 4.208700000000363,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 6,
+        "s2": 4,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 44,
+      "method": "nearest",
+      "success": 8,
+      "failed": 2,
+      "meanSearch": 6.214506300489502,
+      "medianSearch": 5.023407241987428,
+      "p95Search": 13.290009193346092,
+      "extraDrivingMeters": 219.83506835531443,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5,
+      "predictionMae": null,
+      "latencyMs": 0.3491999999998825,
+      "overload": 2,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 44,
+      "method": "fastest",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.572352869934657,
+      "medianSearch": 4.571999998989449,
+      "p95Search": 5.311352446282761,
+      "extraDrivingMeters": 85.44247881509364,
+      "meanWalkingMeters": 292.7403663328074,
+      "utilization": 0.5227272727272727,
+      "predictionMae": null,
+      "latencyMs": 0.31019999999966785,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 8,
+        "s2": 2,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 44,
+      "method": "fcfs",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.758702648413086,
+      "medianSearch": 5.023407241987428,
+      "p95Search": 5.384671520228686,
+      "extraDrivingMeters": 441.78140487056226,
+      "meanWalkingMeters": 292.7403663328074,
+      "utilization": 0.5227272727272727,
+      "predictionMae": null,
+      "latencyMs": 0.33100000000035834,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 8,
+        "s2": 2,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 44,
+      "method": "no-balancing",
+      "success": 8,
+      "failed": 2,
+      "meanSearch": 6.214506300489502,
+      "medianSearch": 5.023407241987428,
+      "p95Search": 13.290009193346092,
+      "extraDrivingMeters": 219.83506835531443,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5,
+      "predictionMae": 3.7615267506731933,
+      "latencyMs": 2.2500999999997475,
+      "overload": 2,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 44,
+      "method": "no-prediction",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.758702648413086,
+      "medianSearch": 5.023407241987428,
+      "p95Search": 5.384671520228686,
+      "extraDrivingMeters": 441.78140487056226,
+      "meanWalkingMeters": 292.7403663328074,
+      "utilization": 0.5227272727272727,
+      "predictionMae": 1.3,
+      "latencyMs": 2.1210999999993874,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 8,
+        "s2": 2,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 44,
+      "method": "no-confidence",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.758702648413086,
+      "medianSearch": 5.023407241987428,
+      "p95Search": 5.384671520228686,
+      "extraDrivingMeters": 441.78140487056226,
+      "meanWalkingMeters": 292.7403663328074,
+      "utilization": 0.5227272727272727,
+      "predictionMae": 1.3248741309999474,
+      "latencyMs": 0.9667999999996937,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 8,
+        "s2": 2,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 44,
+      "method": "no-stress",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.758702648413086,
+      "medianSearch": 5.023407241987428,
+      "p95Search": 5.384671520228686,
+      "extraDrivingMeters": 441.78140487056226,
+      "meanWalkingMeters": 292.7403663328074,
+      "utilization": 0.5227272727272727,
+      "predictionMae": 1.3248741309999474,
+      "latencyMs": 0.8432000000002517,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 8,
+        "s2": 2,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 44,
+      "method": "lane",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.758702648413086,
+      "medianSearch": 5.023407241987428,
+      "p95Search": 5.384671520228686,
+      "extraDrivingMeters": 441.78140487056226,
+      "meanWalkingMeters": 292.7403663328074,
+      "utilization": 0.5227272727272727,
+      "predictionMae": 1.3248741309999474,
+      "latencyMs": 0.6774999999997817,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 8,
+        "s2": 2,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 45,
+      "method": "nearest",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.2366214383670044,
+      "medianSearch": 4.212891402257983,
+      "p95Search": 5.685368111429195,
+      "extraDrivingMeters": 363.4668784914538,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5454545454545454,
+      "predictionMae": null,
+      "latencyMs": 0.1002000000003136,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 45,
+      "method": "fastest",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.0462383693778605,
+      "medianSearch": 4.212891402257983,
+      "p95Search": 5.272273587875077,
+      "extraDrivingMeters": 83.13204871956259,
+      "meanWalkingMeters": 315.02052259108234,
+      "utilization": 0.5454545454545454,
+      "predictionMae": null,
+      "latencyMs": 0.1725000000003547,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 8,
+        "s2": 1,
+        "s3": 1,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 45,
+      "method": "fcfs",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.2366214383670044,
+      "medianSearch": 4.212891402257983,
+      "p95Search": 5.685368111429195,
+      "extraDrivingMeters": 363.4668784914538,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5454545454545454,
+      "predictionMae": null,
+      "latencyMs": 0.17180000000007567,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 45,
+      "method": "no-balancing",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.2366214383670044,
+      "medianSearch": 4.212891402257983,
+      "p95Search": 5.685368111429195,
+      "extraDrivingMeters": 363.4668784914538,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5454545454545454,
+      "predictionMae": 4.635765744413481,
+      "latencyMs": 1.0052000000005137,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 45,
+      "method": "no-prediction",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.2366214383670044,
+      "medianSearch": 4.212891402257983,
+      "p95Search": 5.685368111429195,
+      "extraDrivingMeters": 363.4668784914538,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5454545454545454,
+      "predictionMae": 2.3,
+      "latencyMs": 1.313899999999876,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 45,
+      "method": "no-confidence",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.2366214383670044,
+      "medianSearch": 4.212891402257983,
+      "p95Search": 5.685368111429195,
+      "extraDrivingMeters": 363.4668784914538,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5454545454545454,
+      "predictionMae": 2.3267147140900746,
+      "latencyMs": 0.5596000000005006,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 45,
+      "method": "no-stress",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.2366214383670044,
+      "medianSearch": 4.212891402257983,
+      "p95Search": 5.685368111429195,
+      "extraDrivingMeters": 363.4668784914538,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5454545454545454,
+      "predictionMae": 2.3267147140900746,
+      "latencyMs": 0.7018000000002758,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 45,
+      "method": "lane",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.2366214383670044,
+      "medianSearch": 4.212891402257983,
+      "p95Search": 5.685368111429195,
+      "extraDrivingMeters": 363.4668784914538,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5454545454545454,
+      "predictionMae": 2.3267147140900746,
+      "latencyMs": 0.4940999999998894,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 46,
+      "method": "nearest",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.433909485036195,
+      "medianSearch": 4.43024859965406,
+      "p95Search": 5.492715766493433,
+      "extraDrivingMeters": 85.52953843027353,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5454545454545454,
+      "predictionMae": null,
+      "latencyMs": 0.0988999999999578,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 46,
+      "method": "fastest",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.42324530672904,
+      "medianSearch": 4.43024859965406,
+      "p95Search": 5.3860739834218805,
+      "extraDrivingMeters": 0,
+      "meanWalkingMeters": 254.88875009878853,
+      "utilization": 0.5454545454545454,
+      "predictionMae": null,
+      "latencyMs": 0.07699999999999818,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 9,
+        "s2": 1,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 46,
+      "method": "fcfs",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.433909485036195,
+      "medianSearch": 4.43024859965406,
+      "p95Search": 5.492715766493433,
+      "extraDrivingMeters": 85.52953843027353,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5454545454545454,
+      "predictionMae": null,
+      "latencyMs": 0.09779999999932443,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 46,
+      "method": "no-balancing",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.433909485036195,
+      "medianSearch": 4.43024859965406,
+      "p95Search": 5.492715766493433,
+      "extraDrivingMeters": 85.52953843027353,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5454545454545454,
+      "predictionMae": 3.7349476351041324,
+      "latencyMs": 0.5444999999999709,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 46,
+      "method": "no-prediction",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.433909485036195,
+      "medianSearch": 4.43024859965406,
+      "p95Search": 5.492715766493433,
+      "extraDrivingMeters": 85.52953843027353,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5454545454545454,
+      "predictionMae": 1.7,
+      "latencyMs": 1.1509999999996126,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 46,
+      "method": "no-confidence",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.433909485036195,
+      "medianSearch": 4.43024859965406,
+      "p95Search": 5.492715766493433,
+      "extraDrivingMeters": 85.52953843027353,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5454545454545454,
+      "predictionMae": 1.4349476351041328,
+      "latencyMs": 0.4807000000005246,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 46,
+      "method": "no-stress",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.433909485036195,
+      "medianSearch": 4.43024859965406,
+      "p95Search": 5.492715766493433,
+      "extraDrivingMeters": 85.52953843027353,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5454545454545454,
+      "predictionMae": 1.4349476351041328,
+      "latencyMs": 0.6424999999999272,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    },
+    {
+      "seed": 46,
+      "method": "lane",
+      "success": 10,
+      "failed": 0,
+      "meanSearch": 4.433909485036195,
+      "medianSearch": 4.43024859965406,
+      "p95Search": 5.492715766493433,
+      "extraDrivingMeters": 85.52953843027353,
+      "meanWalkingMeters": 217.0371338647696,
+      "utilization": 0.5454545454545454,
+      "predictionMae": 1.4349476351041328,
+      "latencyMs": 0.5413000000003194,
+      "overload": 0,
+      "violations": 0,
+      "allocations": {
+        "s1": 10,
+        "s2": 0,
+        "s3": 0,
+        "s4": 0,
+        "s5": 0
+      }
+    }
+  ],
+  "summary": [
+    {
+      "method": "nearest",
+      "stats": {
+        "success": {
+          "mean": 8,
+          "sd": 1.8973665961010275
+        },
+        "failed": {
+          "mean": 2,
+          "sd": 1.8973665961010275
+        },
+        "meanSearch": {
+          "mean": 6.152412713840261,
+          "sd": 1.7735866067804478
+        },
+        "medianSearch": {
+          "mean": 4.973467191194713,
+          "sd": 0.6873040771277226
+        },
+        "p95Search": {
+          "mean": 10.244995134598502,
+          "sd": 3.8138329503456165
+        },
+        "extraDrivingMeters": {
+          "mean": 252.6886629499495,
+          "sd": 131.90571512142182
+        },
+        "meanWalkingMeters": {
+          "mean": 217.0371338647696,
+          "sd": 1.2710574864626037e-14
+        },
+        "utilization": {
+          "mean": 0.49318181818181817,
+          "sd": 0.06248966856757963
+        },
+        "predictionMae": {
+          "mean": null,
+          "sd": null
+        },
+        "latencyMs": {
+          "mean": 0.37020000000002257,
+          "sd": 0.3804093426823903
+        },
+        "overload": {
+          "mean": 1.2,
+          "sd": 1.5999999999999999
+        },
+        "violations": {
+          "mean": 0,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "method": "fastest",
+      "stats": {
+        "success": {
+          "mean": 9.6,
+          "sd": 0.48989794855663565
+        },
+        "failed": {
+          "mean": 0.4,
+          "sd": 0.48989794855663565
+        },
+        "meanSearch": {
+          "mean": 4.768577097438618,
+          "sd": 0.5679100821620213
+        },
+        "medianSearch": {
+          "mean": 4.549544774954263,
+          "sd": 0.2254110666802484
+        },
+        "p95Search": {
+          "mean": 8.269140971718633,
+          "sd": 3.6202187703703395
+        },
+        "extraDrivingMeters": {
+          "mean": 67.9630578821525,
+          "sd": 35.0248649680789
+        },
+        "meanWalkingMeters": {
+          "mean": 328.1273649403728,
+          "sd": 76.98008491049521
+        },
+        "utilization": {
+          "mean": 0.5113636363636364,
+          "sd": 0.04657704893617997
+        },
+        "predictionMae": {
+          "mean": null,
+          "sd": null
+        },
+        "latencyMs": {
+          "mean": 0.2173800000000483,
+          "sd": 0.08869363900514671
+        },
+        "overload": {
+          "mean": 0,
+          "sd": 0
+        },
+        "violations": {
+          "mean": 0,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "method": "fcfs",
+      "stats": {
+        "success": {
+          "mean": 9,
+          "sd": 1.2649110640673518
+        },
+        "failed": {
+          "mean": 1,
+          "sd": 1.2649110640673518
+        },
+        "meanSearch": {
+          "mean": 5.4368862846583905,
+          "sd": 1.189961074239595
+        },
+        "medianSearch": {
+          "mean": 4.873560756963338,
+          "sd": 0.5185071808975322
+        },
+        "p95Search": {
+          "mean": 8.66392759997502,
+          "sd": 3.8620815925854877
+        },
+        "extraDrivingMeters": {
+          "mean": 481.3841842021793,
+          "sd": 459.95921884667547
+        },
+        "meanWalkingMeters": {
+          "mean": 270.0293965923961,
+          "sd": 74.17371657039564
+        },
+        "utilization": {
+          "mean": 0.5022727272727272,
+          "sd": 0.054922936243611685
+        },
+        "predictionMae": {
+          "mean": null,
+          "sd": null
+        },
+        "latencyMs": {
+          "mean": 0.2818200000000388,
+          "sd": 0.13459531046836062
+        },
+        "overload": {
+          "mean": 0,
+          "sd": 0
+        },
+        "violations": {
+          "mean": 0,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "method": "no-balancing",
+      "stats": {
+        "success": {
+          "mean": 8,
+          "sd": 1.8973665961010275
+        },
+        "failed": {
+          "mean": 2,
+          "sd": 1.8973665961010275
+        },
+        "meanSearch": {
+          "mean": 6.152412713840261,
+          "sd": 1.7735866067804478
+        },
+        "medianSearch": {
+          "mean": 4.973467191194713,
+          "sd": 0.6873040771277226
+        },
+        "p95Search": {
+          "mean": 10.244995134598502,
+          "sd": 3.8138329503456165
+        },
+        "extraDrivingMeters": {
+          "mean": 252.6886629499495,
+          "sd": 131.90571512142182
+        },
+        "meanWalkingMeters": {
+          "mean": 217.0371338647696,
+          "sd": 1.2710574864626037e-14
+        },
+        "utilization": {
+          "mean": 0.49318181818181817,
+          "sd": 0.06248966856757963
+        },
+        "predictionMae": {
+          "mean": 4.471720096292318,
+          "sd": 0.8155372142300589
+        },
+        "latencyMs": {
+          "mean": 2.14350000000004,
+          "sd": 1.4531250118279297
+        },
+        "overload": {
+          "mean": 1.2,
+          "sd": 1.5999999999999999
+        },
+        "violations": {
+          "mean": 0,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "method": "no-prediction",
+      "stats": {
+        "success": {
+          "mean": 9,
+          "sd": 1.2649110640673518
+        },
+        "failed": {
+          "mean": 1,
+          "sd": 1.2649110640673518
+        },
+        "meanSearch": {
+          "mean": 5.4368862846583905,
+          "sd": 1.189961074239595
+        },
+        "medianSearch": {
+          "mean": 4.873560756963338,
+          "sd": 0.5185071808975322
+        },
+        "p95Search": {
+          "mean": 8.66392759997502,
+          "sd": 3.8620815925854877
+        },
+        "extraDrivingMeters": {
+          "mean": 481.3841842021793,
+          "sd": 459.95921884667547
+        },
+        "meanWalkingMeters": {
+          "mean": 270.0293965923961,
+          "sd": 74.17371657039564
+        },
+        "utilization": {
+          "mean": 0.5022727272727272,
+          "sd": 0.054922936243611685
+        },
+        "predictionMae": {
+          "mean": 2.0599999999999996,
+          "sd": 0.5425863986500215
+        },
+        "latencyMs": {
+          "mean": 1.5986799999998766,
+          "sd": 0.6497537545869346
+        },
+        "overload": {
+          "mean": 0,
+          "sd": 0
+        },
+        "violations": {
+          "mean": 0,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "method": "no-confidence",
+      "stats": {
+        "success": {
+          "mean": 9,
+          "sd": 1.2649110640673518
+        },
+        "failed": {
+          "mean": 1,
+          "sd": 1.2649110640673518
+        },
+        "meanSearch": {
+          "mean": 5.4368862846583905,
+          "sd": 1.189961074239595
+        },
+        "medianSearch": {
+          "mean": 4.873560756963338,
+          "sd": 0.5185071808975322
+        },
+        "p95Search": {
+          "mean": 8.66392759997502,
+          "sd": 3.8620815925854877
+        },
+        "extraDrivingMeters": {
+          "mean": 481.3841842021793,
+          "sd": 459.95921884667547
+        },
+        "meanWalkingMeters": {
+          "mean": 270.0293965923961,
+          "sd": 74.17371657039564
+        },
+        "utilization": {
+          "mean": 0.5022727272727272,
+          "sd": 0.054922936243611685
+        },
+        "predictionMae": {
+          "mean": 2.025203620920157,
+          "sd": 0.6005945121500368
+        },
+        "latencyMs": {
+          "mean": 0.8836400000001049,
+          "sd": 0.34753252854924893
+        },
+        "overload": {
+          "mean": 0,
+          "sd": 0
+        },
+        "violations": {
+          "mean": 0,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "method": "no-stress",
+      "stats": {
+        "success": {
+          "mean": 9,
+          "sd": 1.2649110640673518
+        },
+        "failed": {
+          "mean": 1,
+          "sd": 1.2649110640673518
+        },
+        "meanSearch": {
+          "mean": 5.4368862846583905,
+          "sd": 1.189961074239595
+        },
+        "medianSearch": {
+          "mean": 4.873560756963338,
+          "sd": 0.5185071808975322
+        },
+        "p95Search": {
+          "mean": 8.66392759997502,
+          "sd": 3.8620815925854877
+        },
+        "extraDrivingMeters": {
+          "mean": 481.3841842021793,
+          "sd": 459.95921884667547
+        },
+        "meanWalkingMeters": {
+          "mean": 270.0293965923961,
+          "sd": 74.17371657039564
+        },
+        "utilization": {
+          "mean": 0.5022727272727272,
+          "sd": 0.054922936243611685
+        },
+        "predictionMae": {
+          "mean": 2.025203620920157,
+          "sd": 0.6005945121500368
+        },
+        "latencyMs": {
+          "mean": 0.8501000000000658,
+          "sd": 0.18557591438547488
+        },
+        "overload": {
+          "mean": 0,
+          "sd": 0
+        },
+        "violations": {
+          "mean": 0,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "method": "lane",
+      "stats": {
+        "success": {
+          "mean": 9,
+          "sd": 1.2649110640673518
+        },
+        "failed": {
+          "mean": 1,
+          "sd": 1.2649110640673518
+        },
+        "meanSearch": {
+          "mean": 5.4368862846583905,
+          "sd": 1.189961074239595
+        },
+        "medianSearch": {
+          "mean": 4.873560756963338,
+          "sd": 0.5185071808975322
+        },
+        "p95Search": {
+          "mean": 8.66392759997502,
+          "sd": 3.8620815925854877
+        },
+        "extraDrivingMeters": {
+          "mean": 481.3841842021793,
+          "sd": 459.95921884667547
+        },
+        "meanWalkingMeters": {
+          "mean": 270.0293965923961,
+          "sd": 74.17371657039564
+        },
+        "utilization": {
+          "mean": 0.5022727272727272,
+          "sd": 0.054922936243611685
+        },
+        "predictionMae": {
+          "mean": 2.025203620920157,
+          "sd": 0.6005945121500368
+        },
+        "latencyMs": {
+          "mean": 1.4589600000001155,
+          "sd": 1.4108266563970164
+        },
+        "overload": {
+          "mean": 0,
+          "sd": 0
+        },
+        "violations": {
+          "mean": 0,
+          "sd": 0
+        }
+      }
+    }
+  ],
+  "batch": [
+    {
+      "method": "Greedy",
+      "assigned": 10,
+      "totalCost": 126.56437200329182,
+      "latencyMs": 0.5507000000000062
+    },
+    {
+      "method": "Min-cost flow",
+      "assigned": 10,
+      "totalCost": 125.390602429359,
+      "latencyMs": 3.8355999999998858
+    }
+  ]
+}

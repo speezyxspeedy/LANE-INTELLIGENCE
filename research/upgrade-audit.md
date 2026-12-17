@@ -1,0 +1,11 @@
+# Product upgrade audit
+
+The existing Vite navigation page owns the trip, route, map and session UI. The Leaflet fallback works independently. Google Maps and Places require a referrer-restricted browser key, and live Routes requires a separate server credential. Google geometry must remain on the Google renderer. The fallback route in the sandbox is explicitly synthetic. The current geolocation helper uses a single fix, and the existing page can lose trip context across navigation.
+
+Firebase guests can explore and the existing Google sign-in is admin-oriented. There is no email flow or consumer profile. Live deployment has no Firebase authorization or supplied Maps settings in this workspace. Settings need explicit capability reporting so unconfigured live actions have an actionable explanation. The Firestore rules protect authoritative records and publish an approved-zone change projection. The transaction adapter delays writes until all reads complete, providing a foundation for temporal inventory and booking state.
+
+Existing LANE models are deterministic and should remain callable without providers. Public parking tokens regulate incoming demand. They cannot allocate exclusive parking, model future interval conflicts or expire physical occupancy. Introduce authorized inventory as its own policy and booking record. Preserve the existing street workflow and explicitly prevent it from bypassing managed inventory.
+
+The existing admin form and Lab worker already expose real data and seeded simulations. Extend each with inventory and timeline data while retaining the old metrics and exports. The Firebase Emulator, unit suite and browser tests provide regression coverage and should exercise authorization, overlap, physical release and refresh persistence.
+
+Acceptance for the first integration is a complete sandbox booking against conspicuously synthetic managed inventory with transactional hold, confirmation, route guidance, explicit arrival, server countdown, extension, departure and activity. Further validation covers temporary holds, competing requests, Firestore client isolation, GPS cleanup and operator review. The production build requires deployed credentials and authorized inventory before claiming live booking.

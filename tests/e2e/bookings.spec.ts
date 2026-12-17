@@ -1,0 +1,44 @@
+import { expect, test } from '@playwright/test';
+
+test('reserves a mapped space and preserves, extends and completes the parking timer', async ({ page, browser, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: 21.1511, longitude: 79.0693, accuracy: 20 });
+  await page.goto('/demo', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByText('Using current location')).toBeVisible();
+  await page.getByRole('button', { name: 'Find Parking', exact: true }).click();
+  const garage = page.locator('.recommendation').filter({ hasText: 'Central Court' }).first();
+  await expect(garage).toBeVisible();
+  await garage.getByRole('button', { name: 'Reserve', exact: true }).click();
+  const sheet = page.getByRole('dialog');
+  await expect(sheet.getByText(/available for this window/)).toBeVisible();
+  await sheet.getByLabel('Parking duration').selectOption('60');
+  await sheet.getByRole('button', { name: /Space 1/ }).click();
+  await sheet.getByRole('button', { name: 'Review booking' }).click();
+  await sheet.getByRole('button', { name: 'Confirm reservation' }).click();
+  await expect(sheet.getByRole('heading', { name: 'Booking confirmed' })).toBeVisible();
+  const second = await browser.newPage();
+  await second.goto('/demo', { waitUntil: 'domcontentloaded' });
+  const occupied = () => second.evaluate(async () => {
+    const response = await fetch('/api/sandbox/zones');
+    return (await response.json()).find((zone: { id: string }) => zone.id === 'demo-garage').occupied as number;
+  });
+  const before = await occupied();
+  await sheet.getByRole('button', { name: 'Start navigation' }).click();
+  await page.getByRole('button', { name: 'Confirm arrival' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Start parking session' }).click();
+  await expect(page.getByRole('timer')).toContainText(/00:59|01:00/);
+  await expect(page.getByText('Booked until', { exact: false }).first()).toBeVisible();
+  await expect.poll(occupied).toBe(before + 1);
+  await page.getByRole('link', { name: 'My Parking' }).click();
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('timer')).toContainText(/00:59|01:00/);
+  await page.getByRole('button', { name: 'Extend parking' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Confirm extension' }).click();
+  await expect(page.getByRole('timer')).toContainText(/01:29|01:30/);
+  await page.getByRole('button', { name: 'End parking', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Vehicle has departed' }).click();
+  await expect.poll(occupied).toBe(before);
+  await page.getByRole('link', { name: 'Activity' }).click();
+  await expect(page.getByText('Completed', { exact: true })).toBeVisible();
+  await second.close();
+});

@@ -1,0 +1,63 @@
+export type Point = { lat: number; lng: number };
+export type Window = { days: number[]; start: number; end: number };
+export type Zone = {
+  id: string; name: string; center: Point; polygon: Point[]; capacity: number; approved: boolean;
+  verifiedAt: number; roadWidth: number; parkedWidth: number; minPassage: number; incomingLimit: number;
+  side: 'left' | 'right' | 'both'; direction: 'one-way' | 'two-way';
+  access: 'clear' | 'blocked' | 'emergency' | 'unsafe' | 'prohibited';
+  windows: Window[]; segments: string[]; fee: number; restrictions: string; verifiedNotes: string;
+};
+export type Snapshot = { occupied: number; at: number };
+export type OccupancyEvent = { id: string; at: number; order?: number; kind: 'arrival' | 'departure' };
+export type Evidence = { verifiedAt: number; independent: number; agreement: number; gpsQuality: number; reliability: number; unknownRisk: number };
+export type RateSample = { hour: number; external: number; departures: number; minutes: number };
+export type Demand = { id: string; userId: string; zoneId: string; createdAt: number; eta: number; expiresAt: number; status: 'CREATED' | 'NAVIGATING' | 'PARKED' | 'CANCELLED' | 'EXPIRED' | 'REASSIGNED' };
+export type TrafficSpeedCategory = 'NORMAL' | 'SLOW' | 'TRAFFIC_JAM' | 'UNKNOWN';
+export type TrafficSpeedInterval = {
+  startIndex: number;
+  endIndex: number;
+  speed: TrafficSpeedCategory;
+  meters?: number;
+};
+export type TrafficExposure = {
+  normalMeters: number;
+  slowMeters: number;
+  jamMeters: number;
+  unknownMeters: number;
+  normalRatio: number;
+  slowRatio: number;
+  jamRatio: number;
+  unknownRatio: number;
+};
+export type TrafficAnalysis = {
+  trafficAware: boolean;
+  provider: string;
+  isFallback: boolean;
+  fetchedAt: number;
+  ageMs: number;
+  fresh: boolean;
+  coverageStatus: 'LIVE' | 'PARTIAL' | 'UNAVAILABLE';
+  durationSeconds: number;
+  staticDurationSeconds: number;
+  trafficDelaySeconds: number;
+  trafficDelayMinutes: number;
+  delayIndex: number;
+  condition: 'NORMAL' | 'SLOW' | 'CONGESTED' | 'UNKNOWN';
+  exposure: TrafficExposure;
+  segments: { startIndex: number; endIndex: number; speed: TrafficSpeedCategory; meters: number }[];
+};
+export type Route = {
+  drive: number;
+  walk: number;
+  drivingMeters: number;
+  walkingMeters: number;
+  traffic?: number;
+  trafficAware?: boolean;
+  staticDrive?: number;
+  delayMinutes?: number;
+  provider?: 'google' | 'sandbox' | 'local' | 'fallback';
+};
+export type TemporalOffer = { interval: { start: number; end: number }; available: number; risk: number; kind: 'individual' | 'capacity' | 'unavailable'; incoming?: number };
+export type Candidate = { zone: Zone; occupied: number; evidence: Evidence; history: RateSample[]; route: Route; meanStayMinutes?: number; temporal?: TemporalOffer };
+export type Weights = { walk: number; risk: number; stress: number; uncertainty: number; fee: number; temporal?: number; demand?: number };
+export type Ablations = { balancing?: boolean; prediction?: boolean; confidence?: boolean; stress?: boolean; traffic?: boolean };

@@ -1,0 +1,7 @@
+node_modules
+.git
+.env*
+**/dist
+test-results
+playwright-report
+**/*-firebase-adminsdk-*.json

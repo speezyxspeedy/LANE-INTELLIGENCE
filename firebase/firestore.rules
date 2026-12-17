@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /reservationUpdates/{owner} {
+      allow read: if request.auth != null && request.auth.uid == owner;
+    }
+    match /environments/sandbox/reservationUpdates/{owner} {
+      allow read: if request.auth != null && request.auth.uid == owner;
+    }
+    match /parkingZoneUpdates/{zone} {
+      allow read: if request.auth != null && resource.data.approved == true;
+    }
+    match /environments/sandbox/parkingZoneUpdates/{zone} {
+      allow read: if request.auth != null;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

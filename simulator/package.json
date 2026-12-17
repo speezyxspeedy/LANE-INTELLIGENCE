@@ -1,0 +1,1 @@
+{"name":"@lane/simulator","version":"0.1.0","private":true,"type":"module","exports":{".":"./benchmarks/run.ts","./scenarios/nagpur":"./scenarios/nagpur.ts"},"dependencies":{"@lane/core":"*"}}

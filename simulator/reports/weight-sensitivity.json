@@ -1,0 +1,81 @@
+{
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "rows": [
+    {
+      "name": "balanced",
+      "weights": {
+        "walk": 1.25,
+        "risk": 8,
+        "stress": 5,
+        "uncertainty": 4,
+        "fee": 2
+      },
+      "parked": 47.8,
+      "walkMeters": 706.2845954688519,
+      "extraDrivingMeters": 20554.811742664315,
+      "overload": 0
+    },
+    {
+      "name": "less-walking",
+      "weights": {
+        "walk": 2.4,
+        "risk": 8,
+        "stress": 5,
+        "uncertainty": 4,
+        "fee": 2
+      },
+      "parked": 47.6,
+      "walkMeters": 704.8418765309872,
+      "extraDrivingMeters": 20517.582120164298,
+      "overload": 0
+    },
+    {
+      "name": "availability-first",
+      "weights": {
+        "walk": 1.25,
+        "risk": 16,
+        "stress": 5,
+        "uncertainty": 4,
+        "fee": 2
+      },
+      "parked": 47.4,
+      "walkMeters": 700.3721683271039,
+      "extraDrivingMeters": 20063.839724487625,
+      "overload": 0
+    },
+    {
+      "name": "road-stress-first",
+      "weights": {
+        "walk": 1.25,
+        "risk": 8,
+        "stress": 12,
+        "uncertainty": 4,
+        "fee": 2
+      },
+      "parked": 47.4,
+      "walkMeters": 702.4074763445822,
+      "extraDrivingMeters": 19851.12892634701,
+      "overload": 0
+    },
+    {
+      "name": "evidence-first",
+      "weights": {
+        "walk": 1.25,
+        "risk": 8,
+        "stress": 5,
+        "uncertainty": 12,
+        "fee": 2
+      },
+      "parked": 47.8,
+      "walkMeters": 706.2845954688519,
+      "extraDrivingMeters": 20687.603604979813,
+      "overload": 0
+    }
+  ]
+}

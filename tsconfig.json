@@ -1,0 +1,1 @@
+{"compilerOptions":{"target":"ES2022","lib":["ES2023","DOM","DOM.Iterable"],"module":"ESNext","moduleResolution":"Bundler","strict":true,"skipLibCheck":true,"esModuleInterop":true,"jsx":"react-jsx","noEmit":true,"types":["node","vite/client","google.maps"]},"include":["apps","packages","simulator","tests","scripts","*.ts"]}

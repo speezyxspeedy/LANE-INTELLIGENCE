@@ -1,0 +1,5 @@
+{"indexes":[
+  {"collectionGroup":"parkingReservations","queryScope":"COLLECTION","fields":[{"fieldPath":"open","order":"ASCENDING"},{"fieldPath":"zoneId","order":"ASCENDING"}]},
+  {"collectionGroup":"parkingReservations","queryScope":"COLLECTION","fields":[{"fieldPath":"open","order":"ASCENDING"},{"fieldPath":"userId","order":"ASCENDING"}]},
+  {"collectionGroup":"parkingReservations","queryScope":"COLLECTION","fields":[{"fieldPath":"userId","order":"ASCENDING"},{"fieldPath":"createdAt","order":"DESCENDING"}]}
+],"fieldOverrides":[]}

@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import express from 'express';
-import { applicationDefault, initializeApp } from 'firebase-admin/app';
+import { applicationDefault, cert, initializeApp, type ServiceAccount } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import { createApp, RouteProvider } from './app';
@@ -13,7 +13,16 @@ import { DailyQuotaLimiter } from './quota';
 const env = process.env;
 const config = readEnvironment(env);
 const { projectId } = config;
-const firebase = projectId ? initializeApp({ projectId, ...(env.FIRESTORE_EMULATOR_HOST ? {} : { credential: applicationDefault() }) }) : undefined;
+const firebaseCredential = config.serviceAccount
+  ? cert({
+      projectId: config.serviceAccount.project_id,
+      clientEmail: config.serviceAccount.client_email,
+      privateKey: config.serviceAccount.private_key,
+    } as ServiceAccount)
+  : applicationDefault();
+const firebase = projectId
+  ? initializeApp({ projectId, ...(env.FIRESTORE_EMULATOR_HOST ? {} : { credential: firebaseCredential }) })
+  : undefined;
 const db = firebase ? getFirestore(firebase) : undefined;
 const quota = new DailyQuotaLimiter(config.dailyQuota, resolve(process.cwd(), '.lane-quota.json'));
 const effectiveGoogleKey = config.routesSandboxOnly ? undefined : config.googleKey;

@@ -725,7 +725,12 @@ export function NavigationScreen({
 
             {location.error && <p className="alert error" role="status">{location.error}</p>}
             {location.status === 'LOW_ACCURACY' && <p className="inline-note">Low location accuracy · ±{Math.round(location.fix?.accuracy ?? 0)} m</p>}
-            {error && <p className="alert error" role="alert">{error}</p>}
+            {error && (
+              <p className="alert error" role="alert">
+                {error}
+                {error.toLowerCase().includes('sign in') && <> <a className="text-button" href="/profile">Sign in</a></>}
+              </p>
+            )}
             {notice && <p className="alert success" role="status">{notice}</p>}
           </div>
 

@@ -242,5 +242,21 @@ describe('Routes provider boundary', () => {
     expect(decoupled.providers.googleMapsBrowser).toBe(true);
     expect(decoupled.providers.trafficLayer).toBe(true);
     expect(decoupled.providers.firestore).toBe(false);
+
+    // Inline/base64 FIREBASE_SERVICE_ACCOUNT_JSON sets projectId cleanly without requiring a file on Render.
+    const rawSa = JSON.stringify({
+      project_id: 'lane-test-spark',
+      client_email: 'firebase-admin@lane-test-spark.iam.gserviceaccount.com',
+      private_key: '-----BEGIN PRIVATE KEY-----\nTEST\n-----END PRIVATE KEY-----\n',
+    });
+    const renderEnv = readEnvironment({
+      NODE_ENV: 'production',
+      GOOGLE_ROUTES_API_KEY: 'demo-key',
+      FIREBASE_SERVICE_ACCOUNT_JSON: Buffer.from(rawSa).toString('base64'),
+      ALLOWED_ORIGINS: 'https://lane-test-spark.web.app,https://lane-test-spark.firebaseapp.com',
+    });
+    expect(renderEnv.projectId).toBe('lane-test-spark');
+    expect(renderEnv.serviceAccount?.client_email).toContain('firebase-admin@');
+    expect(renderEnv.origins).toEqual(['https://lane-test-spark.web.app', 'https://lane-test-spark.firebaseapp.com']);
   });
 });

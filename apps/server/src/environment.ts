@@ -12,10 +12,28 @@ const flags = z.object({
   SERVE_WEB: z.enum(['0', '1']).optional(),
 });
 
+export type ParsedServiceAccount = {
+  project_id?: string;
+  client_email?: string;
+  private_key?: string;
+};
+
+function parseServiceAccount(raw?: string): ParsedServiceAccount | undefined {
+  const trimmed = raw?.trim();
+  if (!trimmed) return undefined;
+  const decoded = trimmed.startsWith('{') ? trimmed : Buffer.from(trimmed, 'base64').toString('utf8');
+  const parsed = JSON.parse(decoded) as ParsedServiceAccount;
+  if (!parsed.project_id || !parsed.client_email || !parsed.private_key) {
+    throw new Error('FIREBASE_SERVICE_ACCOUNT_JSON must contain project_id, client_email, and private_key.');
+  }
+  return parsed;
+}
+
 export function readEnvironment(input: NodeJS.ProcessEnv) {
   const config = flags.parse(input);
   const production = config.NODE_ENV === 'production';
-  const projectId = input.FIREBASE_PROJECT_ID || input.GOOGLE_CLOUD_PROJECT;
+  const serviceAccount = parseServiceAccount(input.FIREBASE_SERVICE_ACCOUNT_JSON);
+  const projectId = input.FIREBASE_PROJECT_ID || input.GOOGLE_CLOUD_PROJECT || serviceAccount?.project_id;
   const googleKey = input.GOOGLE_ROUTES_API_KEY?.trim() || undefined;
   const browserMapKey = input.VITE_GOOGLE_MAPS_BROWSER_KEY?.trim() || undefined;
   const missing = [...(!projectId ? ['FIREBASE_PROJECT_ID'] : []), ...(!googleKey ? ['GOOGLE_ROUTES_API_KEY'] : [])];
@@ -39,6 +57,7 @@ export function readEnvironment(input: NodeJS.ProcessEnv) {
     port: config.PORT,
     production,
     projectId,
+    serviceAccount,
     googleKey,
     dailyQuota: config.LANE_DAILY_API_QUOTA,
     maxRouteCandidates: config.LANE_MAX_ROUTE_CANDIDATES,

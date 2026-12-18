@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: lane-intelligence-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: true
+    buildCommand: npm ci --include=dev
+    startCommand: npm run server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SERVE_WEB
+        value: "0"
+      - key: LANE_DAILY_API_QUOTA
+        value: "100"
+      - key: LANE_MAX_ROUTE_CANDIDATES
+        value: "3"
+      - key: LANE_DEMO_ONLY
+        value: "0"
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: GOOGLE_ROUTES_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

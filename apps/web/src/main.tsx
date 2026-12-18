@@ -2,7 +2,7 @@ import { Component, lazy, Suspense, useEffect, useState, type MouseEvent, type R
 import { createRoot } from 'react-dom/client';
 import { ArrowRight, BookOpen, CircleParking, Compass, FlaskConical, History, Moon, Navigation, ShieldCheck, Sun, UserRound, WifiOff } from 'lucide-react';
 import { NavigationScreen } from './navigation';
-import { configStatus, firebaseConfigured, health, type ConfigStatus, type Mode } from './api';
+import { configStatus, firebaseConfigured, hasRemoteBackend, health, type ConfigStatus, type Mode } from './api';
 import { googleMapConfigured } from './map';
 import { BookingProvider, useBookings } from './booking-state';
 import { ParkingAccount } from './booking-ui';
@@ -54,12 +54,13 @@ function App() {
   const [live, setLive] = useState(false);
   const [cfg, setCfg] = useState<ConfigStatus>();
   const [ready, setReady] = useState(false);
+  const [waking, setWaking] = useState(false);
   const [failure, setFailure] = useState(false);
-  const [epoch, setEpoch] = useState(0);
-  const [online, setOnline] = useState(navigator.onLine);
   const [trip, setTrip] = useState<{ booking: Booking; walk: boolean }>();
   const [askLocation, setAskLocation] = useState(false);
   const [dark, setDark] = useState(() => localStorage.getItem('lane-theme') === 'dark');
+  const [epoch, setEpoch] = useState(0);
+  const [online, setOnline] = useState(navigator.onLine);
 
   useEffect(() => {
     function syncPath() { setPath(location.pathname); }
@@ -72,6 +73,7 @@ function App() {
 
   const checkHealth = () => {
     setFailure(false);
+    const wakeHint = hasRemoteBackend ? window.setTimeout(() => setWaking(true), 2500) : undefined;
     void Promise.all([health(), configStatus().catch(() => undefined)]).then(([status, config]) => {
       if (config) setCfg(config);
       const available = status.live && firebaseConfigured && googleMapConfigured;
@@ -79,7 +81,11 @@ function App() {
       if (location.pathname === '/live') setMode(available ? 'live' : 'sandbox');
       else if (location.pathname === '/demo') setMode('sandbox');
       else if (available && localStorage.getItem('lane-mode') !== 'sandbox') setMode('live');
-    }).catch(() => { setFailure(true); }).finally(() => setReady(true));
+    }).catch(() => { setFailure(true); }).finally(() => {
+      if (wakeHint) clearTimeout(wakeHint);
+      setWaking(false);
+      setReady(true);
+    });
   };
   useEffect(checkHealth, []);
 
@@ -137,6 +143,7 @@ function App() {
         </div>
       </header>
       {!online && <div className="connection-banner" role="status"><WifiOff size={15}/> You’re offline. Reconnect to update availability and bookings.</div>}
+      {waking && !failure && <div className="connection-banner" role="status">Starting parking server… First connection on free hosting can take up to 30 seconds.</div>}
       {failure && <div className="connection-banner" role="alert">We couldn’t reach the parking service. <button onClick={checkHealth}>Retry</button></div>}
       {debugMode && path === '/live' && ready && !live && <div className="connection-banner" role="status">Live providers are unavailable on this deployment. Showing the sandbox.
         <button onClick={() => open('/demo')}>Open sandbox</button></div>}

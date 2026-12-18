@@ -1,20 +1,38 @@
-# HTTPS deployment
+# Free-Tier HTTPS Deployment (₹0 Budget)
 
-Provision a Firebase project, Firestore database and Firebase web app. Enable Anonymous Authentication for guests and Google sign-in for operators. Add the Hosting domain to Firebase Auth authorized domains. Assign the admin claim only to designated operators.
+LANE deploys with zero paid infrastructure using:
 
-Enable Maps JavaScript API, Places API (New) and Routes API. Restrict the browser key to approved HTTPS referrers and browser APIs. Store the Routes key in Secret Manager and restrict it to the Routes API. [Google Routes setup](https://developers.google.com/maps/documentation/routes/get-api-key)
+- **Frontend, Auth & Database**: Firebase Hosting, Firebase Authentication & Cloud Firestore (**Spark free plan**)
+- **Backend API**: **Render Free Web Service** (`render.yaml`, bound to `0.0.0.0:$PORT`, health check `/api/health`)
+- **Maps & Routing**: Google Maps Demo Key with strict `100`/day per-API quota limits
+- **CI/CD**: GitHub Actions (`.github/workflows/deploy.yml`) + Render GitHub auto-deploy on `main`
 
-1. Configure VITE_FIREBASE_* and VITE_GOOGLE_MAPS_BROWSER_KEY before building with `npm ci` and `npm run build`. Set VITE_API_ORIGIN when using a backend on a separate origin.
-2. Build and deploy the Dockerfile to Cloud Run as lane-api in asia-south1, as configured in firebase.json. Give its runtime service account Firestore read/write access. Set FIREBASE_PROJECT_ID, GOOGLE_ROUTES_API_KEY and TRUST_PROXY=1 for Cloud Run. Public Hosting requests reach the service, and the API verifies Firebase tokens for parking operations. If using another Node host, remove the Cloud Run rewrite and set exact ALLOWED_ORIGINS.
-3. Run `firebase deploy --only hosting,firestore:rules,firestore:indexes --project YOUR_PROJECT_ID`. Use the HTTPS address Firebase prints.
-4. Verify /api/health, /demo, /lab and /live. Open two browsers for the parking synchronization test. Configure Cloud Run error alerts, provider quotas and spend alerts.
+## 1. Firebase Setup (Spark Plan — No Billing Required)
+1. Create or open a Firebase project on the Spark plan.
+2. Enable **Authentication** sign-in providers: Anonymous (guest exploration), Email/Password, and Google.
+3. Add your Firebase Hosting domains (`PROJECT_ID.web.app`, `PROJECT_ID.firebaseapp.com`) to **Authentication → Settings → Authorized domains**.
+4. Provision a **Cloud Firestore** database (Native mode, `asia-south1`).
+5. Register a Firebase Web App to obtain `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID`.
+6. Generate a Firebase Admin SDK JSON key for backend verification & CI/CD (never commit JSON keys to Git).
 
-For a sandbox-only deploy set LANE_DEMO_ONLY=1. Use Firebase for persistence across instances or a single instance for a temporary in-memory demonstration.
+## 2. Backend Setup (Render Free Web Service)
+Deploy via [render.yaml](render.yaml) on Render connected to `speezyxspeedy/LANE-INTELLIGENCE` (`main` branch):
+- **Plan**: `free` (`NODE_ENV=production`, `TRUST_PROXY=1`, `SERVE_WEB=0`)
+- **Build Command**: `npm ci --include=dev`
+- **Start Command**: `npm run server`
+- **Health Check Path**: `/api/health`
+- **Required Render Environment Variables**:
+  - `FIREBASE_PROJECT_ID`
+  - `FIREBASE_SERVICE_ACCOUNT_JSON` (contents of your Admin SDK service account JSON)
+  - `GOOGLE_ROUTES_API_KEY`
+  - `ALLOWED_ORIGINS` = `https://PROJECT_ID.web.app,https://PROJECT_ID.firebaseapp.com`
 
-## Billing
+## 3. Frontend & CI/CD (GitHub Actions → Firebase Hosting)
+Configure the following GitHub Actions **Secrets** in repository settings:
+- `VITE_API_ORIGIN` (HTTPS Render service URL, e.g. `https://lane-intelligence-api.onrender.com`, no trailing slash)
+- `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`
+- `VITE_GOOGLE_MAPS_BROWSER_KEY`
+- `FIREBASE_PROJECT_ID`
+- `FIREBASE_SERVICE_ACCOUNT` (Admin / Firebase Deployer service account JSON)
 
-Firebase Hosting, Auth and Firestore have no-cost usage limits. The Cloud Run deployment uses a linked Cloud Billing account, which upgrades Firebase to Blaze. Cloud Run, logs, storage and network use may incur charges. [Firebase pricing](https://firebase.google.com/pricing) · [Hosting with serverless backends](https://firebase.google.com/docs/hosting/serverless-overview)
-
-Google Maps Platform requires billing even within no-cost SKU allowances. Dynamic Maps, Places, walking routes and traffic-aware driving requests can bill separately. India pricing depends on account eligibility. The API caps recommendation lookups at five candidate pairs. Set Maps quotas for the expected demo traffic. [Google Maps pricing](https://developers.google.com/maps/billing-and-pricing/pricing) · [Routes pricing](https://developers.google.com/maps/documentation/routes/usage-and-billing)
-
-A public deployment URL remains pending.
+Pushing to `main` runs `typecheck`, `lint`, `npm test`, and `npm run build`; only passing builds deploy Hosting, `firebase/firestore.rules`, and `firebase/firestore.indexes.json`.

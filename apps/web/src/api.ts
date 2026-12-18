@@ -114,21 +114,42 @@ export type Dashboard = {
 
 const env = import.meta.env;
 export const firebaseConfigured = Boolean(env.VITE_FIREBASE_API_KEY && env.VITE_FIREBASE_PROJECT_ID);
+export const hasRemoteBackend = Boolean(env.VITE_API_ORIGIN);
+const healthTimeoutMs = hasRemoteBackend ? 60_000 : 8_000;
+const apiTimeoutMs = hasRemoteBackend ? 45_000 : 15_000;
 
 export async function health() {
-  const response = await fetch((env.VITE_API_ORIGIN || '') + '/api/health', { signal: AbortSignal.timeout(5000) });
-  if (!response.ok) throw new Error('Parking service unavailable.');
-  return response.json() as Promise<{ ok: boolean; sandbox: boolean; live: boolean; database?: { connected: boolean; kind: string }; quota?: QuotaStatus | null; liveRequirements: string[]; providers?: ConfigStatus['providers'] }>;
+  const endpoint = (env.VITE_API_ORIGIN || '') + '/api/health';
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch(endpoint, { signal: AbortSignal.timeout(healthTimeoutMs) });
+      if (response.ok) {
+        return response.json() as Promise<{ ok: boolean; sandbox: boolean; live: boolean; database?: { connected: boolean; kind: string }; quota?: QuotaStatus | null; liveRequirements: string[]; providers?: ConfigStatus['providers'] }>;
+      }
+      if (attempt === 0 && (response.status === 502 || response.status === 503 || response.status === 504)) {
+        await new Promise(resolve => setTimeout(resolve, 2500));
+        continue;
+      }
+      throw new Error('Parking service unavailable.');
+    } catch (error) {
+      if (attempt === 0 && hasRemoteBackend) {
+        await new Promise(resolve => setTimeout(resolve, 2500));
+        continue;
+      }
+      throw error;
+    }
+  }
+  throw new Error('Parking service unavailable.');
 }
 
 export async function configStatus() {
-  const response = await fetch((env.VITE_API_ORIGIN || '') + '/api/config/status', { signal: AbortSignal.timeout(5000) });
+  const response = await fetch((env.VITE_API_ORIGIN || '') + '/api/config/status', { signal: AbortSignal.timeout(apiTimeoutMs) });
   if (!response.ok) throw new Error('Configuration status unavailable.');
   return response.json() as Promise<ConfigStatus>;
 }
 
 export async function quotaStatus() {
-  const response = await fetch((env.VITE_API_ORIGIN || '') + '/api/quota', { signal: AbortSignal.timeout(5000) });
+  const response = await fetch((env.VITE_API_ORIGIN || '') + '/api/quota', { signal: AbortSignal.timeout(apiTimeoutMs) });
   if (!response.ok) throw new Error('Quota status unavailable.');
   return response.json() as Promise<QuotaStatus>;
 }
@@ -155,7 +176,7 @@ export async function api<T>(mode: Mode, path: string, body?: unknown, signal?: 
   const response = await fetch((env.VITE_API_ORIGIN || '') + '/api/' + mode + path, {
     method: method ?? (body === undefined ? 'GET' : 'POST'),
     headers: publicGet ? {} : path === '/booking-quote' ? { 'Content-Type': 'application/json' } : await headers(),
-    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15000)]) : AbortSignal.timeout(15000),
+    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(apiTimeoutMs)]) : AbortSignal.timeout(apiTimeoutMs),
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   const data = await response.json().catch(() => ({}));

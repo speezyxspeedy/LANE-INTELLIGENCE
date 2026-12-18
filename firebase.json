@@ -1,7 +1,23 @@
 {
   "firestore": {
     "rules": "firebase/firestore.rules",
-    "indexes": "firebase/firestore.indexes.json"
+    "indexes": "firebase/firestore.indexes.json",
+    "location": "asia-south1"
+  },
+  "auth": {
+    "providers": {
+      "anonymous": true,
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "LANE Parking",
+        "supportEmail": "gshubh349@gmail.com",
+        "authorizedRedirectUris": [
+          "https://orbitmarketer-99ba7.firebaseapp.com/__/auth/handler",
+          "https://orbitmarketer-99ba7.web.app/__/auth/handler",
+          "http://localhost:5173"
+        ]
+      }
+    }
   },
   "hosting": {
     "public": "apps/web/dist",

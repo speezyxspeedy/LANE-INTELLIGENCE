@@ -12,6 +12,8 @@
         "oAuthBrandDisplayName": "LANE Parking",
         "supportEmail": "gshubh349@gmail.com",
         "authorizedRedirectUris": [
+          "https://lane-intelligence.web.app/__/auth/handler",
+          "https://lane-intelligence.firebaseapp.com/__/auth/handler",
           "https://orbitmarketer-99ba7.firebaseapp.com/__/auth/handler",
           "https://orbitmarketer-99ba7.web.app/__/auth/handler",
           "http://localhost:5173"
@@ -20,6 +22,7 @@
     }
   },
   "hosting": {
+    "site": "lane-intelligence",
     "public": "apps/web/dist",
     "ignore": [
       "firebase.json",

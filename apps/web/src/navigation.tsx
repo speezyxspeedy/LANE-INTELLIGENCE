@@ -81,7 +81,7 @@ function buildTrafficSummary(routes: Geometry[]): TrafficAnalyzeResponse | undef
 }
 
 export function NavigationScreen({
-  screen, mode, setMode, onNavigation, onExplore, dark, allowLive, configStatus, requested, requestLocation,
+  screen, mode, setMode, onNavigation, onExplore, dark, allowLive, configStatus, requested, requestLocation, ready = true,
 }: {
   screen: 'explore' | 'navigate';
   mode: Mode;
@@ -93,6 +93,7 @@ export function NavigationScreen({
   configStatus?: ConfigStatus;
   requested?: { booking: Booking; walk: boolean };
   requestLocation?: boolean;
+  ready?: boolean;
 }) {
   const debugMode = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug');
   const [zones, setZones] = useState<ZoneView[]>([]);
@@ -187,6 +188,7 @@ export function NavigationScreen({
   }, [mode]);
 
   useEffect(() => {
+    if (!ready) return;
     let dispose: (() => void) | undefined;
     let mounted = true;
     void refresh();
@@ -194,7 +196,7 @@ export function NavigationScreen({
     const refreshId = window.setInterval(() => { if (!document.hidden) void refresh(); }, mode === 'sandbox' ? 4000 : 12000);
     const clockId = window.setInterval(() => setNow(Date.now()), 1000);
     return () => { mounted = false; dispose?.(); clearInterval(refreshId); clearInterval(clockId); };
-  }, [mode, refresh]);
+  }, [mode, ready, refresh]);
 
   useEffect(() => {
     if (!remindAt || remindAt > now) return;
@@ -221,13 +223,13 @@ export function NavigationScreen({
   }, [locationService, requestLocation]);
 
   useEffect(() => {
-    if (mode !== 'sandbox') return;
+    if (!ready || mode !== 'sandbox') return;
     const controller = new AbortController();
     api<RecommendationResponse>(mode, '/recommend', { origin: demoOrigin, destination: demoDestination.point, radius: 1800, minutes: 60, routeMode: 'baseline' }, controller.signal)
       .then(result => { setRecs(result.recommendations); setSelected(result.recommendations[0]?.zone.id ?? ''); setSearched(true); })
       .catch(err => { if (!controller.signal.aborted) setError(message(err)); });
     return () => controller.abort();
-  }, [mode]);
+  }, [mode, ready]);
 
   useEffect(() => () => {
     request.current?.abort();

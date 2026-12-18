@@ -22,16 +22,20 @@ export function mapsApi() {
       const callback = '__laneGoogleReady';
       const callbacks = window as unknown as Record<string, () => void>;
       const script = document.createElement('script');
+      const fail = (error: Error, permanent = false) => {
+        clearTimeout(timeout);
+        if (!permanent) googlePromise = undefined;
+        reject(error);
+      };
       callbacks[callback] = () => { delete callbacks[callback]; clearTimeout(timeout); resolve(google.maps); };
       callbacks.gm_authFailure = () => {
-        clearTimeout(timeout);
-        reject(new Error('Google Maps rejected the browser key.'));
+        fail(new Error('Google Maps rejected the browser key.'), true);
         window.dispatchEvent(new Event('lane-map-auth-failure'));
       };
-      const timeout = window.setTimeout(() => reject(new Error('Google Maps did not respond.')), 8000);
+      const timeout = window.setTimeout(() => fail(new Error('Google Maps did not respond.')), 15_000);
       script.src = 'https://maps.googleapis.com/maps/api/js?loading=async&v=weekly&key=' + encodeURIComponent(browserKey) + '&callback=' + callback;
       script.async = true;
-      script.onerror = () => { clearTimeout(timeout); reject(new Error('Google Maps could not load.')); };
+      script.onerror = () => fail(new Error('Google Maps could not load.'));
       document.head.append(script);
     });
   }

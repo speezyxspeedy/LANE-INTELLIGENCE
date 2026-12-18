@@ -74,14 +74,16 @@ function App() {
   const checkHealth = () => {
     setFailure(false);
     const wakeHint = hasRemoteBackend ? window.setTimeout(() => setWaking(true), 2500) : undefined;
-    void Promise.all([health(), configStatus().catch(() => undefined)]).then(([status, config]) => {
+    void (async () => {
+      const status = await health();
+      const config = await configStatus().catch(() => undefined);
       if (config) setCfg(config);
       const available = status.live && firebaseConfigured && googleMapConfigured;
       setLive(available);
       if (location.pathname === '/live') setMode(available ? 'live' : 'sandbox');
       else if (location.pathname === '/demo') setMode('sandbox');
       else if (available && localStorage.getItem('lane-mode') !== 'sandbox') setMode('live');
-    }).catch(() => { setFailure(true); }).finally(() => {
+    })().catch(() => { setFailure(true); }).finally(() => {
       if (wakeHint) clearTimeout(wakeHint);
       setWaking(false);
       setReady(true);
@@ -118,9 +120,10 @@ function App() {
     { label: t('navProfile'), href: '/profile', active: path === '/profile', Icon: UserRound },
   ];
   const navigateToBooking = (booking: Booking, walk: boolean) => { setTrip({ booking, walk }); open('/navigate'); };
+  const appReady = !hasRemoteBackend || (ready && !failure);
 
   return (
-    <BookingProvider key={mode + ':' + epoch} mode={mode}>
+    <BookingProvider key={mode + ':' + epoch} mode={mode} ready={appReady} backendError={failure}>
       <header className="topbar mobility-header">
         <a href="/" onClick={event => link(event, '/')} className="brand" aria-label="LANE home">
           <span className="brand-mark"><Navigation size={20} fill="currentColor"/></span>
@@ -143,8 +146,8 @@ function App() {
         </div>
       </header>
       {!online && <div className="connection-banner" role="status"><WifiOff size={15}/> You’re offline. Reconnect to update availability and bookings.</div>}
-      {waking && !failure && <div className="connection-banner" role="status">Starting parking server… First connection on free hosting can take up to 30 seconds.</div>}
-      {failure && <div className="connection-banner" role="alert">We couldn’t reach the parking service. <button onClick={checkHealth}>Retry</button></div>}
+      {waking && !landing && !failure && <div className="connection-banner" role="status">Starting parking server… First connection on free hosting can take up to 30 seconds.</div>}
+      {failure && !landing && <div className="connection-banner" role="alert">We couldn’t reach the parking service. <button onClick={checkHealth}>Retry</button></div>}
       {debugMode && path === '/live' && ready && !live && <div className="connection-banner" role="status">Live providers are unavailable on this deployment. Showing the sandbox.
         <button onClick={() => open('/demo')}>Open sandbox</button></div>}
       <AppBoundary key={explore || path === '/navigate' ? 'map' : path}>
@@ -167,6 +170,7 @@ function App() {
                 dark={dark}
                 requested={trip}
                 requestLocation={askLocation}
+                ready={appReady}
                 onNavigation={() => open('/navigate')}
                 onExplore={() => open(mode === 'live' ? '/live' : '/explore')}
               />}

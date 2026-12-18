@@ -117,23 +117,25 @@ export const firebaseConfigured = Boolean(env.VITE_FIREBASE_API_KEY && env.VITE_
 export const hasRemoteBackend = Boolean(env.VITE_API_ORIGIN);
 const healthTimeoutMs = hasRemoteBackend ? 60_000 : 8_000;
 const apiTimeoutMs = hasRemoteBackend ? 45_000 : 15_000;
+type HealthPayload = { ok: boolean; sandbox: boolean; live: boolean; database?: { connected: boolean; kind: string }; quota?: QuotaStatus | null; liveRequirements: string[]; providers?: ConfigStatus['providers'] };
+let inflightHealth: Promise<HealthPayload> | undefined;
 
-export async function health() {
-  const endpoint = (env.VITE_API_ORIGIN || '') + '/api/health';
+async function fetchWithWakeRetry(url: string, init: RequestInit, timeoutMs: number, delayMs = 2000): Promise<Response> {
+  const signal = init.signal;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const response = await fetch(endpoint, { signal: AbortSignal.timeout(healthTimeoutMs) });
-      if (response.ok) {
-        return response.json() as Promise<{ ok: boolean; sandbox: boolean; live: boolean; database?: { connected: boolean; kind: string }; quota?: QuotaStatus | null; liveRequirements: string[]; providers?: ConfigStatus['providers'] }>;
-      }
-      if (attempt === 0 && (response.status === 502 || response.status === 503 || response.status === 504)) {
-        await new Promise(resolve => setTimeout(resolve, 2500));
+      const response = await fetch(url, {
+        ...init,
+        signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs),
+      });
+      if (attempt === 0 && hasRemoteBackend && [502, 503, 504].includes(response.status) && !signal?.aborted) {
+        await new Promise(resolve => setTimeout(resolve, delayMs));
         continue;
       }
-      throw new Error('Parking service unavailable.');
+      return response;
     } catch (error) {
-      if (attempt === 0 && hasRemoteBackend) {
-        await new Promise(resolve => setTimeout(resolve, 2500));
+      if (attempt === 0 && hasRemoteBackend && !signal?.aborted) {
+        await new Promise(resolve => setTimeout(resolve, delayMs));
         continue;
       }
       throw error;
@@ -142,14 +144,25 @@ export async function health() {
   throw new Error('Parking service unavailable.');
 }
 
+export async function health(): Promise<HealthPayload> {
+  if (inflightHealth) return inflightHealth;
+  const endpoint = (env.VITE_API_ORIGIN || '') + '/api/health';
+  inflightHealth = (async () => {
+    const response = await fetchWithWakeRetry(endpoint, {}, healthTimeoutMs, 2500);
+    if (!response.ok) throw new Error('Parking service unavailable.');
+    return response.json() as Promise<HealthPayload>;
+  })().finally(() => { inflightHealth = undefined; });
+  return inflightHealth;
+}
+
 export async function configStatus() {
-  const response = await fetch((env.VITE_API_ORIGIN || '') + '/api/config/status', { signal: AbortSignal.timeout(apiTimeoutMs) });
+  const response = await fetchWithWakeRetry((env.VITE_API_ORIGIN || '') + '/api/config/status', {}, apiTimeoutMs);
   if (!response.ok) throw new Error('Configuration status unavailable.');
   return response.json() as Promise<ConfigStatus>;
 }
 
 export async function quotaStatus() {
-  const response = await fetch((env.VITE_API_ORIGIN || '') + '/api/quota', { signal: AbortSignal.timeout(apiTimeoutMs) });
+  const response = await fetchWithWakeRetry((env.VITE_API_ORIGIN || '') + '/api/quota', {}, apiTimeoutMs);
   if (!response.ok) throw new Error('Quota status unavailable.');
   return response.json() as Promise<QuotaStatus>;
 }
@@ -171,14 +184,18 @@ async function headers() {
 }
 
 export async function api<T>(mode: Mode, path: string, body?: unknown, signal?: AbortSignal, method?: string): Promise<T> {
-  const publicGet = (method ?? (body === undefined ? 'GET' : 'POST')) === 'GET'
+  const verb = method ?? (body === undefined ? 'GET' : 'POST');
+  const publicGet = verb === 'GET'
     && (path === '/zones' || path === '/parking/zones' || path.startsWith('/parking/zones/') || path === '/parking/community');
-  const response = await fetch((env.VITE_API_ORIGIN || '') + '/api/' + mode + path, {
-    method: method ?? (body === undefined ? 'GET' : 'POST'),
+  const init: RequestInit = {
+    method: verb,
     headers: publicGet ? {} : path === '/booking-quote' ? { 'Content-Type': 'application/json' } : await headers(),
-    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(apiTimeoutMs)]) : AbortSignal.timeout(apiTimeoutMs),
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+  };
+  const url = (env.VITE_API_ORIGIN || '') + '/api/' + mode + path;
+  const response = verb === 'GET'
+    ? await fetchWithWakeRetry(url, { ...init, signal }, apiTimeoutMs)
+    : await fetch(url, { ...init, signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(apiTimeoutMs)]) : AbortSignal.timeout(apiTimeoutMs) });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new ApiError(data.message ?? 'The parking service is unavailable.', response.status);
   return data as T;

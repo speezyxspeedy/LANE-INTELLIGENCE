@@ -16,7 +16,7 @@ type BookingState = {
 const Context = createContext<BookingState | null>(null);
 const clock = () => performance.now();
 
-export function BookingProvider({ mode, children }: { mode: Mode; children: ReactNode }) {
+export function BookingProvider({ mode, ready = true, backendError = false, children }: { mode: Mode; ready?: boolean; backendError?: boolean; children: ReactNode }) {
   const [data, setData] = useState<BookingPage>();
   const [error, setError] = useState('');
   const [pending, setPending] = useState(false);
@@ -52,6 +52,11 @@ export function BookingProvider({ mode, children }: { mode: Mode; children: Reac
   }, [mode]);
 
   useEffect(() => {
+    if (backendError) {
+      setError('We couldn’t load your parking details. Try again.');
+      return;
+    }
+    if (!ready) return;
     let unsubscribe: (() => void) | undefined;
     let listening = true;
     if (typeof BroadcastChannel !== 'undefined') {
@@ -75,7 +80,7 @@ export function BookingProvider({ mode, children }: { mode: Mode; children: Reac
       document.removeEventListener('visibilitychange', sync);
       window.removeEventListener('online', sync);
     };
-  }, [mode, refresh]);
+  }, [mode, ready, backendError, refresh]);
 
   useEffect(() => {
     const timer = setInterval(() => {

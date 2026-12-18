@@ -159,7 +159,7 @@
   .mobile-sheet-handle{display:grid;position:sticky;top:0;z-index:5;place-items:center;width:100%;height:24px;background:var(--surface);touch-action:none}
   .mobile-sheet-handle span{width:38px;height:4px;border-radius:4px;background:#c8d3cc}
   .mobility-workspace .input-shell{min-height:42px}
-  .mobility-workspace .map-controls{top:188px;right:10px}
+  .mobility-workspace .map-controls{top:228px;right:10px}
   .lane-sheet{position:fixed;inset:auto 0 0;width:100%;border-radius:18px 18px 0 0;max-height:calc(88dvh - env(safe-area-inset-top,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
   .profile-grid,.ops-grid{grid-template-columns:1fr}
   .timer-wrap{grid-template-columns:1fr;justify-items:center;text-align:center}

@@ -97,6 +97,7 @@ export function NavigationScreen({
 }) {
   const debugMode = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug');
   const [zones, setZones] = useState<ZoneView[]>([]);
+  const [zonesLoaded, setZonesLoaded] = useState(false);
   const [liveConfig, setLiveConfig] = useState<ConfigStatus | undefined>(configStatus);
   useEffect(() => { if (configStatus) setLiveConfig(configStatus); }, [configStatus]);
   const refreshConfig = useCallback(() => {
@@ -182,8 +183,8 @@ export function NavigationScreen({
       api<ParkingState>(mode, '/state'),
       api<CommunityReportView[]>(mode, '/parking/community'),
     ]);
-    if (newZones.status === 'fulfilled') setZones(newZones.value);
-    else if (mode === 'live') setError(message(newZones.reason));
+    if (newZones.status === 'fulfilled') { setZones(newZones.value); setZonesLoaded(true); }
+    else if (mode === 'live') { setZonesLoaded(true); setError(message(newZones.reason)); }
     if (state.status === 'fulfilled') setParking(state.value);
     if (community.status === 'fulfilled') setCommunityReports(community.value);
   }, [mode]);
@@ -664,6 +665,9 @@ export function NavigationScreen({
           <div className="planner-top">
             <div className="planner-intro">
               <h1>{screen === 'explore' ? t('exploreTitle') : t('navigateTitle')}</h1>
+              {mode === 'sandbox' && allowLive && !debugMode && (
+                <p className="inline-note">Demo parking · <button type="button" className="text-button" onClick={() => setMode('live')}>Use live map</button></p>
+              )}
             </div>
 
             {debugMode && (
@@ -890,7 +894,14 @@ export function NavigationScreen({
               {visibleRecs.map((item, idx) => recommendation(item, idx === 0))}
               {!visibleRecs.length && (
                 <div className="empty-state">
-                  <p>{searched ? 'No matching parking options nearby.' : 'Enter your destination and tap Find Parking.'}</p>
+                  {zonesLoaded && mode === 'live' && !zones.length && !error ? (
+                    <>
+                      <p>No verified live parking zones are registered in this area yet.</p>
+                      <button type="button" className="secondary" onClick={() => setMode('sandbox')}>Explore demo parking</button>
+                    </>
+                  ) : (
+                    <p>{searched ? 'No matching parking options nearby.' : 'Enter your destination and tap Find Parking.'}</p>
+                  )}
                   {exploreFilter !== 'all' && <button type="button" className="text-button" onClick={() => setExploreFilter('all')}>Show all parking</button>}
                 </div>
               )}

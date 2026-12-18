@@ -33,7 +33,7 @@ export function mapsApi() {
         window.dispatchEvent(new Event('lane-map-auth-failure'));
       };
       const timeout = window.setTimeout(() => fail(new Error('Google Maps did not respond.')), 15_000);
-      script.src = 'https://maps.googleapis.com/maps/api/js?loading=async&v=weekly&key=' + encodeURIComponent(browserKey) + '&callback=' + callback;
+      script.src = 'https://maps.googleapis.com/maps/api/js?loading=async&v=weekly&libraries=places&key=' + encodeURIComponent(browserKey) + '&callback=' + callback;
       script.async = true;
       script.onerror = () => fail(new Error('Google Maps could not load.'));
       document.head.append(script);
@@ -566,6 +566,7 @@ export function CityMap(props: Props) {
         <span><i className="red"/>Full</span>
       </div>
     </>}
+    {!ready && !mapNote && <div className="map-note" role="status">Loading map…</div>}
     {mapNote && <div className="map-note" role="status">{mapNote}</div>}
   </section>;
 }

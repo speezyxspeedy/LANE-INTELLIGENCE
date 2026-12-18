@@ -115,8 +115,8 @@ export type Dashboard = {
 const env = import.meta.env;
 export const firebaseConfigured = Boolean(env.VITE_FIREBASE_API_KEY && env.VITE_FIREBASE_PROJECT_ID);
 export const hasRemoteBackend = Boolean(env.VITE_API_ORIGIN);
-const healthTimeoutMs = hasRemoteBackend ? 60_000 : 8_000;
-const apiTimeoutMs = hasRemoteBackend ? 45_000 : 15_000;
+const healthTimeoutMs = hasRemoteBackend ? 25_000 : 8_000;
+const apiTimeoutMs = hasRemoteBackend ? 20_000 : 15_000;
 type HealthPayload = { ok: boolean; sandbox: boolean; live: boolean; database?: { connected: boolean; kind: string }; quota?: QuotaStatus | null; liveRequirements: string[]; providers?: ConfigStatus['providers'] };
 let inflightHealth: Promise<HealthPayload> | undefined;
 

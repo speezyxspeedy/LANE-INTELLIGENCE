@@ -145,6 +145,7 @@ export function NavigationScreen({
   const swipeStart = useRef(0);
   const lastRequest = useRef<{ at: number; point: Point } | undefined>(undefined);
   const request = useRef<AbortController | undefined>(undefined);
+  const lastRecommend = useRef<{ completedKey: string; inflightKey: string; promise?: Promise<void> }>({ completedKey: '', inflightKey: '' });
   const trafficInflight = useRef<AbortController | undefined>(undefined);
   const seenRequest = useRef<typeof requested>(undefined);
   const bookingState = useBookings();
@@ -354,22 +355,58 @@ export function NavigationScreen({
     try { await task(); } catch (err) { setError(message(err)); } finally { setWorking(false); }
   }
 
+  async function fetchRecommendations(query: NonNullable<typeof input>, throwOnError: boolean) {
+    const queryKey = JSON.stringify([mode, query.origin, query.destination, query.radius, query.minutes, query.vehicle, query.routingPreference]);
+    if (lastRecommend.current.inflightKey === queryKey && lastRecommend.current.promise) {
+      await lastRecommend.current.promise;
+      return;
+    }
+    if (!changed && searched && recs.length && lastRecommend.current.completedKey === queryKey) {
+      setSheetSize('expanded');
+      return;
+    }
+    request.current?.abort();
+    const controller = new AbortController();
+    request.current = controller;
+    setWorking(true);
+    setError('');
+    const task = api<RecommendationResponse>(mode, '/recommend', query, controller.signal)
+      .then(result => {
+        lastRecommend.current.completedKey = queryKey;
+        setSearched(true);
+        setRecs(result.recommendations);
+        const topId = result.recommendations[0]?.zone.id ?? '';
+        setSelected(topId);
+        setChanged(false);
+        setSheetSize('expanded');
+        refreshConfig();
+        if (result.skipped) setNotice(result.skipped + ' nearby routes were unavailable.');
+        if (screen === 'navigate' && result.recommendations.length && !liveConfig?.providers.googleRoutes) {
+          void analyzeRouteTraffic(query.origin, query.destination, topId || undefined);
+        }
+      })
+      .catch(err => {
+        if (!controller.signal.aborted) {
+          if (throwOnError) throw err;
+          setError(message(err));
+        }
+      })
+      .finally(() => {
+        if (lastRecommend.current.promise === task) {
+          lastRecommend.current.promise = undefined;
+          lastRecommend.current.inflightKey = '';
+        }
+        if (!controller.signal.aborted) setWorking(false);
+      });
+    lastRecommend.current.inflightKey = queryKey;
+    lastRecommend.current.promise = task;
+    await task;
+  }
+
   async function search() {
     if (!input) { setError('Choose an origin and a destination to find parking.'); return; }
     const query = input;
-    await action(async () => {
-      const result = await api<RecommendationResponse>(mode, '/recommend', query);
-      setSearched(true);
-      setRecs(result.recommendations);
-      const topId = result.recommendations[0]?.zone.id ?? '';
-      setSelected(topId);
-      setChanged(false);
-      refreshConfig();
-      if (result.skipped) setNotice(result.skipped + ' nearby routes were unavailable.');
-      if (screen === 'navigate' && result.recommendations.length && !liveConfig?.providers.googleRoutes) {
-        void analyzeRouteTraffic(query.origin, query.destination, topId || undefined);
-      }
-    });
+    await action(() => fetchRecommendations(query, true));
   }
 
   async function routeTo(zoneId: string) {
@@ -443,25 +480,7 @@ export function NavigationScreen({
     setDestinationName(name); setDestination(name ? point : undefined); setChanged(true);
     setGoogleDestination(provider === 'google');
     if (!name || !origin) return;
-    request.current?.abort();
-    const controller = new AbortController();
-    request.current = controller;
-    setWorking(true);
-    setError('');
-    void api<RecommendationResponse>(mode, '/recommend', { origin, destination: point, radius, minutes: desiredMinutes, vehicle: readProfile().vehicle, routingPreference }, controller.signal)
-      .then(result => {
-        setRecs(result.recommendations);
-        const topId = result.recommendations[0]?.zone.id ?? '';
-        setSelected(topId);
-        setSearched(true);
-        setChanged(false);
-        refreshConfig();
-        if (screen === 'navigate' && !liveConfig?.providers.googleRoutes) {
-          void analyzeRouteTraffic(origin, point, topId || undefined);
-        }
-      })
-      .catch(err => { if (!controller.signal.aborted) setError(message(err)); })
-      .finally(() => { if (!controller.signal.aborted) setWorking(false); });
+    void fetchRecommendations({ origin, destination: point, radius, minutes: desiredMinutes, vehicle: readProfile().vehicle, routingPreference }, false);
   };
 
   function mapPick(point: Point) {
